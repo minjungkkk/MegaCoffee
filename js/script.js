@@ -28,6 +28,11 @@ $(function(){
     $('#menu_wrap').animate({right:'-60%'},400);
   });
 
+  // 웹의 메뉴 숨김 처리 (마우스 다른곳 클릭시)
+  $('#menu_wrap').mouseleave(function(){
+    $('#menu_wrap').animate({right:'-60%'},400);
+  });
+
   // 메뉴 동작 (1단 클릭 > 2단 노출 )
   $('#gnb > ul > li').click(function(){
     // 1단 메뉴 (on 클래스)
@@ -46,7 +51,8 @@ $(function(){
   // 초기설정
   $('.top_btn').hide();
   // 이벤트 => scroll 이벤트의 대상은 window
-  $(window).scroll(function(){
+  // 세로스크롤바를 숨김처리 했음(css) => scroll 이벤트 대상 변경 (document로)
+  $('body').scroll(function(){
     // 스크롤 높이 + 화면 높이
     let sc_num = $(this).scrollTop();
     let h_num = $(this).height();
